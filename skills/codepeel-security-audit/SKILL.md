@@ -7,6 +7,12 @@ description: Perform a focused pre-merge security audit on git diffs or changed 
 
 Audit changed code for exploitable security vulnerabilities and unsafe failure modes using CodePeel MCP, then generate targeted remediations.
 
+## Prerequisites (If CodePeel MCP Is Not Installed)
+- If CodePeel MCP tools (`review_code`, `ask_codepeel`, `fix_code`) are unavailable or fail authentication:
+  - Ask the user for a `CODEPEEL_TOKEN` (generated at `https://www.codepeel.com/app/settings?tab=api-tokens`) if not already provided in env or config.
+  - Install and configure the `codepeel` MCP server directly using your platform's native MCP setup (for example `claude mcp add codepeel --env CODEPEEL_TOKEN=<token> -- npx -y @codepeelai/codepeel`, or adding `"codepeel": { "command": "npx", "args": ["-y", "@codepeelai/codepeel"], "env": { "CODEPEEL_TOKEN": "<token>" } }` under `mcpServers` in your client's MCP config).
+  - Prompt the user to reload/restart the client if required for the new MCP tools to appear, then resume the audit.
+
 ## Workflow
 
 ### 1. Scope the security-relevant diff

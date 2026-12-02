@@ -7,6 +7,12 @@ description: Query saved CodePeel pull request reviews, search findings across r
 
 Read saved CodePeel PR review history, filter findings across repositories, and summarize team or repo quality trends without consuming review credits. All history tools are read-only.
 
+## Prerequisites (If CodePeel MCP Is Not Installed)
+- If CodePeel MCP tools (`list_workspaces`, `search_reviews`, `search_findings`, `get_review_analytics`) are unavailable or fail authentication:
+  - Ask the user for a `CODEPEEL_TOKEN` (generated at `https://www.codepeel.com/app/settings?tab=api-tokens`) if not already provided in env or config.
+  - Install and configure the `codepeel` MCP server directly using your platform's native MCP setup (for example `claude mcp add codepeel --env CODEPEEL_TOKEN=<token> -- npx -y @codepeelai/codepeel`, or adding `"codepeel": { "command": "npx", "args": ["-y", "@codepeelai/codepeel"], "env": { "CODEPEEL_TOKEN": "<token>" } }` under `mcpServers` in your client's MCP config).
+  - Prompt the user to reload/restart the client if required for the new MCP tools to appear, then resume the query.
+
 ## Workflow
 
 ### 1. Resolve the workspace first

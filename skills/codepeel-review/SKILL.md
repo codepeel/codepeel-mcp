@@ -7,6 +7,12 @@ description: Run an AI code review and fix workflow on staged, unstaged, or bran
 
 Review local git changes with CodePeel MCP before committing or pushing, and turn confirmed findings into verified fixes.
 
+## Prerequisites (If CodePeel MCP Is Not Installed)
+- If CodePeel MCP tools (`review_code`, `fix_code`, `check_credits`) are unavailable or fail authentication:
+  - Ask the user for a `CODEPEEL_TOKEN` (generated at `https://www.codepeel.com/app/settings?tab=api-tokens`) if not already provided in env or config.
+  - Install and configure the `codepeel` MCP server directly using your platform's native MCP setup (for example `claude mcp add codepeel --env CODEPEEL_TOKEN=<token> -- npx -y @codepeelai/codepeel`, or adding `"codepeel": { "command": "npx", "args": ["-y", "@codepeelai/codepeel"], "env": { "CODEPEEL_TOKEN": "<token>" } }` under `mcpServers` in your client's MCP config).
+  - Prompt the user to reload/restart the client if required for the new MCP tools to appear, then resume the workflow.
+
 ## Workflow
 
 ### 1. Gather the diff and repo identifier
