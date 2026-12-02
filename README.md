@@ -124,6 +124,22 @@ These read saved CodePeel PR reviews and do not consume review credits. Start wi
 
 The server also provides `review-staged-changes`, `security-audit`, and `explain-and-fix` prompts for common workflows.
 
+## Agent Skills
+
+Install CodePeel's workflow skills for Claude Code, Cursor, Windsurf, and other skill-compatible agents:
+
+```bash
+npx skills add codepeel/codepeel-mcp
+```
+
+| Skill | Workflow |
+| --- | --- |
+| `codepeel-review` | Pre-commit/PR diff review, 500 KB diff splitting, `check_credits` gating, `fix_code` patches, and local test verification. |
+| `codepeel-security-audit` | Pre-merge security audit (auth boundaries, injection, secrets, SSRF, fail-open paths) with `ask_codepeel` + `fix_code`. |
+| `codepeel-pr-insights` | Zero-credit workspace discovery, team member filtering, finding search, and 90-day analytics with scan-cap handling. |
+
+If the `codepeel` MCP server isn't configured yet when a skill runs, each skill instructs the agent to ask for your `CODEPEEL_TOKEN` and configure `@codepeelai/codepeel` automatically.
+
 ## Requirements
 
 - Node.js 18 or newer
