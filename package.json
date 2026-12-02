@@ -1,0 +1,63 @@
+{
+  "name": "@codepeelai/codepeel",
+  "version": "1.0.16",
+  "description": "CodePeel MCP Server — AI code review tools for Claude Code, Kiro, Cline, Roo, and other MCP-compatible agents",
+  "main": "dist/index.js",
+  "bin": {
+    "codepeel-mcp": "dist/index.js",
+    "codepeel": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "prepare": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "code-review",
+    "ai",
+    "codepeel",
+    "claude",
+    "kiro",
+    "cline",
+    "roo",
+    "security",
+    "bugs",
+    "linting"
+  ],
+  "author": "CodePeel <support@codepeel.com> (https://www.codepeel.com)",
+  "homepage": "https://www.codepeel.com/docs/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/codepeel/codepeel-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/codepeel/codepeel-mcp/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "dotenv": "^16.4.5",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.4.0"
+  }
+}
